@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream-50 text-ink-900 font-sans antialiased; }
+  h1, h2, h3, .font-display { @apply font-serif; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-gold-500; }
+}
+
+@layer components {
+  .btn-gold { @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-ink-950 transition hover:bg-gold-400 disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-dark { @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink-900 px-6 py-3 text-sm font-semibold text-cream-50 transition hover:bg-ink-700 disabled:opacity-50; }
+  .btn-outline { @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-900/25 px-6 py-3 text-sm font-semibold text-ink-900 transition hover:bg-ink-900 hover:text-cream-50; }
+  .btn-outline-light { @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream-50/40 px-6 py-3 text-sm font-semibold text-cream-50 transition hover:bg-cream-50 hover:text-ink-900; }
+  .field { @apply w-full rounded-xl border border-ink-900/15 bg-white px-4 py-3 text-sm text-ink-900 placeholder-ink-600/50 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/30; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.25em] text-gold-600; }
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .ornament { @apply mx-auto flex items-center justify-center gap-3 text-gold-500; }
+  .ornament::before, .ornament::after { content: ''; @apply h-px w-14 bg-gold-500/60; }
+}
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp .6s ease both; }
+@media (prefers-reduced-motion: reduce) { .fade-up { animation: none; } html { scroll-behavior: auto; } }
+
+/* Print only the bill slip */
+@media print {
+  body * { visibility: hidden !important; }
+  #slip, #slip * { visibility: visible !important; }
+  #slip { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none !important; }
+}

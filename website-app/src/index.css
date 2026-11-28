@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream-50 text-ink-900 font-sans antialiased; }
+  h1, h2, h3, .font-display { @apply font-serif; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-gold-500; }
+}
+
+@layer components {
+  .nav-link { @apply relative whitespace-nowrap py-2 font-nav text-[12px] font-semibold uppercase tracking-[0.18em] 2xl:text-[13px] 2xl:tracking-[0.22em] text-cream-100/85 transition-colors duration-300 hover:text-gold-300; }
+  .nav-link::after { content: ''; @apply absolute -bottom-0.5 left-1/2 h-px w-0 -translate-x-1/2 bg-gradient-to-r from-transparent via-gold-400 to-transparent transition-all duration-300; }
+  .nav-link:hover::after, .nav-link.is-active::after { @apply w-full; }
+  .nav-link.is-active { @apply text-gold-400; }
+  .brand-text { @apply bg-gradient-to-r from-cream-50 via-gold-300 to-gold-500 bg-clip-text font-script text-[1.9rem] font-semibold italic tracking-wide text-transparent; }
+
+  .btn-gold { @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-ink-950 transition hover:bg-gold-400 disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-dark { @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink-900 px-6 py-3 text-sm font-semibold text-cream-50 transition hover:bg-ink-700 disabled:opacity-50; }
+  .btn-outline { @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-900/25 px-6 py-3 text-sm font-semibold text-ink-900 transition hover:bg-ink-900 hover:text-cream-50; }
+  .btn-outline-light { @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream-50/40 px-6 py-3 text-sm font-semibold text-cream-50 transition hover:bg-cream-50 hover:text-ink-900; }
+  .field { @apply w-full rounded-xl border border-ink-900/15 bg-white px-4 py-3 text-sm text-ink-900 placeholder-ink-600/50 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/30; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.25em] text-gold-600; }
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .ornament { @apply mx-auto flex items-center justify-center gap-3 text-gold-500; }
+  .ornament::before, .ornament::after { content: ''; @apply h-px w-14 bg-gold-500/60; }
+}
+
+/* ---- scroll reveal (see components/ScrollEffects.jsx) ---- */
+.reveal { opacity: 0; transform: translate3d(0, 30px, 0); transition: opacity .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1); transition-delay: var(--reveal-delay, 0ms); will-change: opacity, transform; }
+.reveal-left { transform: translate3d(-40px, 0, 0); }
+.reveal-right { transform: translate3d(40px, 0, 0); }
+.reveal-zoom { transform: scale(.94); }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } }
+
+/* never allow sideways scrolling on phones */
+html, body { overflow-x: clip; max-width: 100%; }
+img, video, svg { max-width: 100%; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp .6s ease both; }
+@media (prefers-reduced-motion: reduce) { .fade-up { animation: none; } html { scroll-behavior: auto; } }

@@ -33,3 +33,7 @@ export const downloadFile = async (path, filename) => {
   a.href = url; a.download = filename; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 };
+
+// All three apps can live on one domain: website at /, this app at /admin, QR ordering at /qr.
+export const WEBSITE_URL = (import.meta.env.VITE_WEBSITE_URL || (import.meta.env.PROD ? window.location.origin : '')).replace(/\/$/, '');
+export const QR_URL = (import.meta.env.VITE_QR_URL || (import.meta.env.PROD ? `${window.location.origin}/qr` : '')).replace(/\/$/, '');

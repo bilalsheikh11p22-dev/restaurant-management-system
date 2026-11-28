@@ -14,7 +14,7 @@ import { emitEvent } from '../services/socketService.js';
 import { logAudit } from '../utils/audit.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-export const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(__dirname, '..', '..', 'uploads');
+export const UPLOAD_DIR = process.env.UPLOAD_DIR || (process.env.VERCEL ? '/tmp/uploads' : path.join(__dirname, '..', '..', 'uploads'));
 const REVIEW_DIR = path.join(UPLOAD_DIR, 'reviews');
 fs.mkdirSync(REVIEW_DIR, { recursive: true });
 

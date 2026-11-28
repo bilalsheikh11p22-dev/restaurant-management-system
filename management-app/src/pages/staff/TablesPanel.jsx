@@ -1,13 +1,13 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { Printer, ExternalLink } from 'lucide-react';
-import { apiFetch } from '../../lib/apiBase';
+import { apiFetch, QR_URL } from '../../lib/apiBase';
 import { useAuth } from '../../context/AuthContext';
 import { useSocket } from '../../context/SocketContext';
 import { QrCode, qrUrlFor, printQrCards } from '../../components/QrCode';
 import { Card, Stat, Btn, Badge, Modal, PageHeader, Empty, Field, inputCls, fmtDate } from '../../components/ui';
 
 const tone = { available: 'green', occupied: 'amber', reserved: 'blue', needs_cleaning: 'red' };
-const ENV_QR = import.meta.env.VITE_QR_URL;
+const ENV_QR = QR_URL || undefined;
 
 export const TablesPanel = () => {
   const { user } = useAuth();

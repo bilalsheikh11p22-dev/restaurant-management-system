@@ -46,3 +46,22 @@ Customer (website `/login`): `customer@restaurant.com / Customer123!`
 
 ## Is version mein kya naya hai
 Dekhein `CHANGES.md`.
+
+## Ek hi Vercel project mein deploy (recommended quick setup)
+Repo root par `vercel.json` + `api/index.js` maujood hain, to poora system ek hi Vercel project mein chalta hai:
+
+| URL | Kya |
+|---|---|
+| `/` | Customer website |
+| `/admin` | Staff / management app |
+| `/qr/table/<token>` | QR table ordering |
+| `/api/...` | Express API (Vercel serverless function) |
+
+Vercel mein repo import karein (Root Directory = repo root, Framework = Other) aur ye Environment Variables dalein:
+- `MONGODB_URI` - MongoDB Atlas connection string (zaroori)
+- `JWT_SECRET` - kam az kam 24 random characters (zaroori)
+- `NODE_ENV=production`
+- `VITE_AUTOFILL_LOGIN=false` (demo auto-fill buttons band)
+
+Limitations on Vercel serverless: Socket.IO live updates nahi chalte (pages refresh/poll se update hote hain), upload ki hui images `/tmp` mein jati hain (restart par ud jati hain), aur delivery auto-assign ka 5-second scheduler nahi chalta.
+Poora real-time chahiye to backend ko Render/Railway par alag chalayein.

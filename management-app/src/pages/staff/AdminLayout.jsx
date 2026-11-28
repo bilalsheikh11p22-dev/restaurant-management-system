@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { WEBSITE_URL } from '../../lib/apiBase';
 import { Link, useNavigate, useLocation, Outlet, Navigate } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -140,8 +141,8 @@ export const AdminLayout = () => {
             <span className="mt-1 flex items-center gap-2 font-nav text-[8px] uppercase tracking-[0.35em] text-gold-400"><span className="h-px w-4 bg-gold-500/70" />Staff portal</span>
           </Link>
           <div className="flex items-center gap-1">
-            {import.meta.env.VITE_WEBSITE_URL && (
-              <a href={import.meta.env.VITE_WEBSITE_URL} target="_blank" rel="noreferrer" title="View Customer Website" className="p-1.5 text-slate-500 hover:text-gold-400">
+            {WEBSITE_URL && (
+              <a href={WEBSITE_URL} target="_blank" rel="noreferrer" title="View Customer Website" className="p-1.5 text-slate-500 hover:text-gold-400">
                 <ExternalLink className="w-4 h-4" />
               </a>
             )}

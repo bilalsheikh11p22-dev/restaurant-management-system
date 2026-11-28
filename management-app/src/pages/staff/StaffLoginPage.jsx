@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { WEBSITE_URL } from '../../lib/apiBase';
 import { useNavigate, Link } from 'react-router-dom';
 import { Utensils, Lock, Mail, ArrowRight, Eye, EyeOff, Wand2, Crown, ClipboardList, CreditCard, ChefHat, ConciergeBell, Bike, Check, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
@@ -150,13 +151,13 @@ export const StaffLoginPage = () => {
           <Link to="/forgot-password" className="block text-xs font-semibold text-slate-400 hover:text-white transition-colors">
             Forgot password?
           </Link>
-          {import.meta.env.VITE_WEBSITE_URL && (
-            <a href={`${import.meta.env.VITE_WEBSITE_URL}/login`} className="block text-xs font-semibold text-slate-400 hover:text-white transition-colors">
+          {WEBSITE_URL && (
+            <a href={`${WEBSITE_URL}/login`} className="block text-xs font-semibold text-slate-400 hover:text-white transition-colors">
               Customer? Sign in on the website <ArrowRight className="inline h-3.5 w-3.5 -mt-0.5" />
             </a>
           )}
-          {import.meta.env.VITE_WEBSITE_URL && (
-            <a href={import.meta.env.VITE_WEBSITE_URL} className="block text-xs font-semibold text-slate-400 hover:text-white transition-colors">
+          {WEBSITE_URL && (
+            <a href={WEBSITE_URL} className="block text-xs font-semibold text-slate-400 hover:text-white transition-colors">
               <ArrowLeft className="inline h-3.5 w-3.5 -mt-0.5 mr-1" />Return to Customer Website
             </a>
           )}

@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 
 // QR table ordering: http://localhost:3002
 export default defineConfig({
+  base: process.env.VITE_BASE || '/',
   plugins: [react()],
   server: {
     host: true,

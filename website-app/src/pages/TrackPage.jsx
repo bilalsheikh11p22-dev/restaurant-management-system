@@ -39,7 +39,8 @@ export const TrackPage = () => {
 
   useEffect(() => { document.title = 'Track your order'; load(); }, [load]);
   useEffect(() => {
-    const socket = io(API_URL || window.location.origin, { transports: ['websocket', 'polling'] });
+    const socket = io(API_URL || window.location.origin, {
+      reconnectionAttempts: 3, transports: ['websocket', 'polling'] });
     socket.on('connect', () => socket.emit('join', { orderToken: token }));
     ['order:updated', 'delivery:status-updated'].forEach((ev) => socket.on(ev, load));
     const poll = setInterval(load, 30000); // safety net if the socket drops

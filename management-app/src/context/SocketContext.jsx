@@ -42,6 +42,7 @@ export const SocketProvider = ({ children }) => {
     if (!user || !token) { setSocket(null); return undefined; }
     // The server derives role/user rooms from this verified JWT - the client cannot claim a role.
     const newSocket = io(API_URL || window.location.origin, {
+      reconnectionAttempts: 3,
       transports: ['websocket', 'polling'],
       auth: { token }
     });

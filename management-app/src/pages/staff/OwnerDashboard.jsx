@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { QrCode as QrImage } from '../../components/QrCode';
 
 // Address of the separate QR ordering website (set VITE_QR_URL in production, e.g. https://order.yourrestaurant.com)
-const QR_SITE_URL = (import.meta.env.VITE_QR_URL || 'http://localhost:3002').replace(/\/$/, '');
+import { QR_URL } from '../../lib/apiBase';
+const QR_SITE_URL = QR_URL || 'http://localhost:3002';
 import {
   TrendingUp,
   DollarSign,

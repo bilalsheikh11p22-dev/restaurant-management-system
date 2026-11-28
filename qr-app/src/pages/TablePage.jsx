@@ -58,7 +58,8 @@ export const TablePage = () => {
   useEffect(() => { document.title = 'Order from your table'; load(); api('/settings').then((d) => setSettings(d.settings)).catch(() => {}); }, [load]);
   useEffect(() => { sessionStorage.setItem(cKey, JSON.stringify(cart)); }, [cart, cKey]);
   useEffect(() => {
-    const socket = io(API_URL || window.location.origin, { transports: ['websocket', 'polling'] });
+    const socket = io(API_URL || window.location.origin, {
+      reconnectionAttempts: 3, transports: ['websocket', 'polling'] });
     socket.on('connect', () => socket.emit('join', { tableToken: token }));
     ['order:new', 'order:updated', 'service-request:updated', 'session:settled'].forEach((ev) => socket.on(ev, load));
     const poll = setInterval(load, 25000);

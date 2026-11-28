@@ -37,7 +37,7 @@ const NotFound = () => <div className="container-x py-40 text-center"><p classNa
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <SettingsProvider>
        <CustomerProvider>
         <CartProvider>

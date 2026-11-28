@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 
 // Management software: http://localhost:3000
 export default defineConfig({
+  base: process.env.VITE_BASE || '/',
   plugins: [react()],
   server: {
     host: true,
